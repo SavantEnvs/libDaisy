@@ -1,0 +1,11 @@
+project: savantenvs/libDaisy
+target: fuzz_file_table
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_file_table/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/fuzz_file_table
+    libfuzzer: true
+    timeout: 5

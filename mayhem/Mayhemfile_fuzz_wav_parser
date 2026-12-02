@@ -1,0 +1,11 @@
+project: savantenvs/libDaisy
+target: fuzz_wav_parser
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_wav_parser/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/fuzz_wav_parser
+    libfuzzer: true
+    timeout: 5
