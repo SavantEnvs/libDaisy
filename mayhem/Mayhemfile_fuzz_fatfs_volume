@@ -1,0 +1,11 @@
+project: savantenvs/libDaisy
+target: fuzz_fatfs_volume
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_fatfs_volume/testsuite
+
+cmds:
+  - cmd: /mayhem/build-fuzz/fuzz_fatfs_volume
+    libfuzzer: true
+    timeout: 5
